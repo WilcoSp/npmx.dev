@@ -242,7 +242,6 @@ import {
   CodeDirectoryListing,
   CodeFileTree,
   CodeHeader,
-  CodeMobileTreeDrawer,
   CodeSkeletonLoader,
   CodeViewer,
   CopyToClipboardButton,
@@ -337,7 +336,6 @@ import {
   DiffFileTree,
   DiffHunk,
   DiffLine,
-  DiffMobileSidebarDrawer,
   DiffSidebarPanel,
   DiffSkipBlock,
   DiffTable,
@@ -2579,33 +2577,6 @@ describe('component accessibility audits', () => {
     it('should have no accessibility violations', async () => {
       const component = await mountSuspended(OrgTeamsPanel, {
         props: { orgName: 'nuxt' },
-      })
-      const results = await runAxe(component)
-      expect(results.violations).toEqual([])
-    })
-  })
-
-  describe('CodeMobileTreeDrawer', () => {
-    const mockTree = [
-      {
-        name: 'src',
-        type: 'directory' as const,
-        path: 'src',
-        children: [{ name: 'index.ts', type: 'file' as const, path: 'src/index.ts' }],
-      },
-      { name: 'package.json', type: 'file' as const, path: 'package.json' },
-    ]
-
-    it('should have no accessibility violations when closed', async () => {
-      const component = await mountSuspended(CodeMobileTreeDrawer, {
-        props: {
-          tree: mockTree,
-          currentPath: '',
-          baseUrl: '/package-code/vue',
-          baseRoute: {
-            params: { packageName: 'vue', version: '3.0.0', filePath: '' },
-          },
-        },
       })
       const results = await runAxe(component)
       expect(results.violations).toEqual([])
@@ -5233,66 +5204,6 @@ describe('component accessibility audits', () => {
           compare: compareNoDeps,
           groupedDeps: new Map(),
           allChanges: mockAllChanges,
-        },
-      })
-      const results = await runAxe(component)
-      expect(results.violations).toEqual([])
-    })
-  })
-
-  describe('DiffMobileSidebarDrawer', () => {
-    const mockCompare = {
-      package: 'test-package',
-      from: '1.0.0',
-      to: '2.0.0',
-      packageJson: { from: {}, to: {} },
-      files: {
-        added: [{ path: 'new.ts', type: 'added' as const, newSize: 100 }],
-        removed: [],
-        modified: [{ path: 'changed.ts', type: 'modified' as const, oldSize: 200, newSize: 250 }],
-      },
-      dependencyChanges: [],
-      stats: {
-        totalFilesFrom: 5,
-        totalFilesTo: 6,
-        filesAdded: 1,
-        filesRemoved: 0,
-        filesModified: 1,
-      },
-      meta: {},
-    }
-
-    const mockAllChanges = [
-      { path: 'new.ts', type: 'added' as const, newSize: 100 },
-      { path: 'changed.ts', type: 'modified' as const, oldSize: 200, newSize: 250 },
-    ]
-
-    it('should have no accessibility violations when closed', async () => {
-      const component = await mountSuspended(DiffMobileSidebarDrawer, {
-        props: {
-          compare: mockCompare,
-          groupedDeps: new Map(),
-          allChanges: mockAllChanges,
-          open: false,
-          packageName: 'nuxt',
-          toVersion: '3.0.0',
-          toVersionUrlPattern: 'https://npmx.dev/package/nuxt/v/3.0.0',
-        },
-      })
-      const results = await runAxe(component)
-      expect(results.violations).toEqual([])
-    })
-
-    it('should have no accessibility violations when open', async () => {
-      const component = await mountSuspended(DiffMobileSidebarDrawer, {
-        props: {
-          compare: mockCompare,
-          groupedDeps: new Map(),
-          allChanges: mockAllChanges,
-          open: true,
-          packageName: 'nuxt',
-          toVersion: '3.0.0',
-          toVersionUrlPattern: 'https://npmx.dev/package/nuxt/v/3.0.0',
         },
       })
       const results = await runAxe(component)
