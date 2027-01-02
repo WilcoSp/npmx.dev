@@ -117,7 +117,7 @@ defineExpose({
   <Teleport to="body" :disabled="!isPopover">
     <aside
       ref="aside"
-      class="w-64 xl:w-72 shrink-0 border-border bg-bg text-fg"
+      class="w-64 xl:w-72 shrink-0 border-border bg-bg text-fg overflow-y-auto"
       :class="{
         'border-ie popover-start': align == 'start',
         'border-is popover-end': align == 'end',

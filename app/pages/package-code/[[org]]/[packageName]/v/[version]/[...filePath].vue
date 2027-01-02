@@ -28,7 +28,7 @@ definePageMeta({
 
 const route = useRoute('code')
 
-const mobileFileTreeRef = useTemplateRef('mobileFileTreeRef')
+const sidebarRef = useTemplateRef('sidebar')
 
 const { codeContainerFull } = useCodeContainer()
 
@@ -372,7 +372,7 @@ const isLoading = computed<boolean>(() => {
 })
 
 function toggleMobileTreeDrawer(): void {
-  mobileFileTreeRef.value?.toggle()
+  sidebarRef.value?.toggle()
 }
 
 watch(
@@ -650,10 +650,22 @@ useCommandPaletteContextCommands(
       dir="ltr"
     >
       <!-- File tree sidebar - sticky with internal scroll -->
-      <aside
-        class="sticky top-25 w-64 lg:w-72 hidden md:block h-[calc(100vh-10.5rem)] shrink-0 self-start bg-bg-subtle border-ie border-border"
+      <BaseSidebar
+        class="bg-bg-subtle"
+        static-class="sticky top-25 self-start h-[calc(100vh-10.5rem)]"
+        popover-class="w-72"
+        ref="sidebar"
+        #default="{ hide, isPopover }"
       >
-        <div class="h-[calc(100vh-10.5rem)] overflow-y-auto">
+        <div
+          v-if="isPopover"
+          class="sticky top-0 z-10 bg-bg-subtle border-b border-border px-4 py-3 flex items-center justify-start"
+        >
+          <span class="font-mono text-sm text-fg-muted">{{ $t('code.files_label') }}</span>
+          <span aria-hidden="true" class="flex-shrink-1 flex-grow-1" />
+          <ButtonBase :aria-label="$t('code.close_tree')" @click="hide" classicon="i-lucide:x" />
+        </div>
+        <div class="overflow-y-auto">
           <CodeFileTree
             :tree="fileTree.tree"
             :current-path="filePath ?? ''"
@@ -663,7 +675,7 @@ useCommandPaletteContextCommands(
             @expand-dir="handleExpandDir"
           />
         </div>
-      </aside>
+      </BaseSidebar>
 
       <!-- File content / Directory listing - sticky with internal scroll on desktop -->
       <div class="flex-1 grid grid-rows-[auto_1fr_auto] h-full min-h-full min-w-0 self-start">
@@ -781,22 +793,6 @@ useCommandPaletteContextCommands(
         </template>
       </div>
     </div>
-
-    <!-- Mobile file tree toggle -->
-    <ClientOnly>
-      <Teleport to="body">
-        <CodeMobileTreeDrawer
-          v-if="fileTree"
-          ref="mobileFileTreeRef"
-          :tree="fileTree.tree"
-          :current-path="filePath ?? ''"
-          :base-url="getCurrentCodeUrlWithPath()"
-          :base-route="route"
-          :loading-dirs="loadingDirs"
-          @expand-dir="handleExpandDir"
-        />
-      </Teleport>
-    </ClientOnly>
   </main>
 </template>
 
